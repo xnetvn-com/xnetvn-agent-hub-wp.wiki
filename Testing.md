@@ -1,6 +1,6 @@
 # Testing
 
-The project uses a test pyramid: unit tests for pure logic, integration tests against a real WordPress database, and a small end-to-end layer in a real browser. Every command below is defined in `composer.json`; the authoritative policy is `docs/en/TESTING.md`.
+The project uses a test pyramid: unit tests for pure logic, integration tests against a real WordPress database, and a small end-to-end layer in a real browser. Every Composer command below is defined in `composer.json`; the lab, browser and asset checks use their own entry points. The authoritative policy is `docs/en/TESTING.md`.
 
 ## Test layers
 
@@ -53,7 +53,7 @@ composer test:network
 composer test:http
 ```
 
-`composer test:network` runs `bin/test-network.sh`, which refuses to run outside the guarded lab (`XNETVN_RTL=1`) and uses `phpunit.network.xml.dist`. `composer test:http` runs the HTTP matrix directly in the lab toolbox and writes boolean/status-only results; its fixture creates random disposable users and keys, keeps credentials in a private state directory, and cleans up bound resources on normal exits (`docs/en/development.md`).
+`composer test:network` runs `bin/test-network.sh`, a thin wrapper that delegates to `infra/remote/run-network.sh`; that script refuses to run outside the guarded lab (`XNETVN_RTL=1`) and uses `phpunit.network.xml.dist`. `composer test:http` runs the HTTP matrix directly in the lab toolbox and writes boolean/status-only results; its fixture creates random disposable users and keys, keeps credentials in a private state directory, and cleans up bound resources on normal exits (`docs/en/development.md`).
 
 Browser suites use the Playwright configuration for the lab and one `--base-url` per site, taken from the lab handoff — never a production URL and never committed:
 

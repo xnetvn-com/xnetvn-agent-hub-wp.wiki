@@ -6,15 +6,13 @@ xNetVN Agent Hub WP installs like any WordPress plugin. The only non-standard st
 
 Confirm the runtime first — see [[Requirements]]. You need WordPress 6.9+, PHP 8.2+, an InnoDB database and HTTPS. The plugin version at the time of writing is 1.0.0 (xnetvn-agent-hub-wp.php, readme.txt).
 
-## Install from WordPress.org
+## Availability
 
-1. In the dashboard, go to **Plugins > Add New Plugin** and search for "xNetVN Agent Hub WP".
-2. Select **Install Now**, then **Activate** (readme.txt).
-3. Install and activate the official MCP Adapter 0.7.x to enable MCP; without it the plugin activates but MCP stays disabled (readme.txt).
+The plugin is not yet listed in the WordPress.org plugin directory, so do not look for it under **Plugins > Add New Plugin** (readme.txt is written in the directory format for a future submission). Install it from a release ZIP or from a source checkout as described below.
 
 ## Install from a ZIP package
 
-1. Build or download the release ZIP; `composer build` writes `dist/xnetvn-agent-hub-wp-1.0.0.zip` (README.md).
+1. Build the release ZIP from a checkout: `composer build` writes `dist/xnetvn-agent-hub-wp-1.0.0.zip` (README.md).
 2. Go to **Plugins > Add New Plugin > Upload Plugin**, choose the ZIP and select **Install Now**.
 3. Activate the plugin (docs/en/INSTALL.md).
 

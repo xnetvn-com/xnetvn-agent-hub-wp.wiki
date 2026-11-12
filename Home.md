@@ -1,6 +1,6 @@
 # xNetVN Agent Hub WP
 
-**A private, capability-scoped MCP server for WordPress.** Version 1.0.0 ships 62 reviewed abilities in six toolsets — system (5), content (19), taxonomy (9), media (7), comments (10) and users (12) — reachable over HTTP only through user-owned API keys (README.md, readme.txt).
+**A private, capability-scoped MCP server for WordPress.** The 1.0.0 source in this repository defines 62 reviewed abilities in six toolsets — system (5), content (19), taxonomy (9), media (7), comments (10) and users (12) — reachable over HTTP only through user-owned API keys (README.md, readme.txt).
 
 ## Who it is for
 
@@ -15,7 +15,7 @@ A call succeeds only when the owner's core capability and object permission, the
 | Page | What it answers |
 |---|---|
 | [[Requirements]] | WordPress, PHP, database, HTTPS and MCP Adapter versions, and what happens without the adapter. |
-| [[Installation]] | Install from WordPress.org or a source checkout, activation order, upgrades and uninstall data behaviour. |
+| [[Installation]] | Install from a release ZIP or a source checkout, activation order, upgrades and uninstall data behaviour. |
 | [[Quick-Start]] | Create a key, configure a client, make the first `tools/list` call and verify the activity log. |
 | [[Configuration]] | Settings groups, real option keys and the defaults that matter. |
 | [[Compatibility]] | Supported version matrix, single site and multisite, what CI verifies and known limits. |

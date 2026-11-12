@@ -25,7 +25,7 @@ The changelog is also the release-note source. `changelog.yml` extracts the sect
 
 ## Draft-release workflow
 
-A `v*` tag starts three independent workflows (`docs/en/CI_GUIDE.md`, `release.yml`, `changelog.yml`):
+A `v*` tag starts three independent workflows (`.github/CI_GUIDE.md`, `release.yml`, `changelog.yml`):
 
 | Workflow | What it does | Failure mode |
 |---|---|---|
@@ -33,7 +33,7 @@ A `v*` tag starts three independent workflows (`docs/en/CI_GUIDE.md`, `release.y
 | `compliance-check.yml` | License text, version consistency, changelog format, security policy, translation template | Fails the run |
 | `release.yml` | Generates CycloneDX and SPDX SBOMs, validates the Composer manifest, audits dependencies, runs `composer check` and `composer build`, then creates a **draft** release with the ZIP and SBOM assets | Skips the draft if either SBOM generator fails or any of the four SBOM files is missing or empty |
 
-The draft job is the only job in that workflow with `contents: write`, runs on a GitHub-hosted runner from a clean checkout, and never reads a cache written by another job (`release.yml`). Publishing the draft is a manual owner action; the draft workflow does not wait for the changelog workflow, so inspect both runs before publishing (`docs/en/CI_GUIDE.md`).
+The draft job is the only job in that workflow with `contents: write`, runs on a GitHub-hosted runner from a clean checkout, and never reads a cache written by another job (`release.yml`). Publishing the draft is a manual owner action; the draft workflow does not wait for the changelog workflow, so inspect both runs before publishing (`.github/CI_GUIDE.md`).
 
 Two consequences follow. First, a tag does not equal a release: the artifact is a draft until a human publishes it. Second, the repository cannot prove publication — only the forge's release page can. No release is claimed here.
 

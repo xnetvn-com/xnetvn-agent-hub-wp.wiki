@@ -46,7 +46,7 @@ Keep formatting-only changes out of a behavior commit. A commit that mixes unrel
 
 ## Required checks
 
-A pull request must show these contexts green before merge (`CONTRIBUTING.md`, `docs/en/CI_GUIDE.md`):
+A pull request must show these contexts green before merge (`CONTRIBUTING.md`, `.github/CI_GUIDE.md`):
 
 | Check | Covers |
 |---|---|
