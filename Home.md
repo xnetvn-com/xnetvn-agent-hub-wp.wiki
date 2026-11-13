@@ -28,6 +28,7 @@ A call succeeds only when the owner's core capability and object permission, the
 - [[Key-Management]] — create, scope, rotate and revoke a key; what is stored and what a leak requires.
 - [[Audit-and-Logging]] — what the activity log keeps, what it never keeps, and how to investigate a call.
 - [[Troubleshooting-and-FAQ]] — symptom, cause, check and fix for the common failures.
+- [Agent skill pack](https://github.com/xnetvn-com/xnetvn-agent-hub-wp/blob/main/docs/en/guides/agent-skill-pack.md) — what the public pack covers, how to load it, the safety rules and its limits.
 
 **Security**
 
@@ -48,6 +49,7 @@ A call succeeds only when the owner's core capability and object permission, the
 - Repository: <https://github.com/xnetvn-com/xnetvn-agent-hub-wp>
 - Issues and feature requests: <https://github.com/xnetvn-com/xnetvn-agent-hub-wp/issues>
 - User guide: <https://github.com/xnetvn-com/xnetvn-agent-hub-wp/blob/main/docs/user-guide.md>
+- Agent skill pack: <https://github.com/xnetvn-com/xnetvn-agent-hub-wp/blob/main/docs/en/guides/agent-skill-pack.md>
 - Changelog: <https://github.com/xnetvn-com/xnetvn-agent-hub-wp/blob/main/CHANGELOG.md>
 - Security reports: security@xnetvn.net (SECURITY.md)
 

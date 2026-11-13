@@ -13,6 +13,7 @@
 - [[Key-Management]]
 - [[Audit-and-Logging]]
 - [[Troubleshooting-and-FAQ]]
+- [Agent skill pack](https://github.com/xnetvn-com/xnetvn-agent-hub-wp/blob/main/docs/en/guides/agent-skill-pack.md)
 
 **Security**
 - [[Security-Model]]
