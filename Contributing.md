@@ -58,7 +58,7 @@ A pull request must show these contexts green before merge (`CONTRIBUTING.md`, `
 | `Filesystem vulnerability scan (Trivy)` | Dependency and filesystem findings |
 | `Composer and npm advisories` | Published advisories for locked dependencies |
 
-`plugin-check` and `sbom` are path-filtered and not required. Release, changelog, compliance, documentation deploy and performance workflows run on tags, schedules or manual dispatch.
+`plugin-check` and `sbom` are path-filtered and not required. Release and changelog workflows run on tags, compliance runs weekly, documentation deploy runs on documentation changes, and the performance workflow runs only on manual dispatch.
 
 Locally, run `composer check` before requesting review; add `composer test:packaging` and `composer build` when packaging or runtime behavior changes. Integration, HTTP and browser suites run through the shared lab, never locally (see [[Testing]]).
 

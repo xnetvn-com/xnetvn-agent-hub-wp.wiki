@@ -57,12 +57,12 @@ CI keeps a disposable `wp-env` path for hosted runners. That path is for GitHub 
 Run the full local gate before requesting review:
 
 ```bash
-composer check          # lint, bootstrap syntax, PHPStan, version, unit, docs
+composer check          # lint, bootstrap syntax, PHPStan, version, invariants, unit, docs, skills
 composer test:packaging # release exclusion regressions
 composer build          # build and structurally verify the release ZIP
 ```
 
-`composer check` is defined in `composer.json` as the sequence `lint`, `lint:bootstrap`, `analyse`, `check:version`, `test:unit`, `check:docs`. The documentation part compares documented setting defaults with `WpSiteSettings::DEFAULTS` and checks English/Vietnamese parity plus every relative documentation link (`bin/check-settings-docs.py`, `bin/check-docs-parity.py`).
+`composer check` is defined in `composer.json` as the sequence `lint`, `lint:bootstrap`, `analyse`, `check:version`, `check:repo`, `test:unit`, `check:docs`, `check:skills`. The documentation part compares documented setting defaults with `WpSiteSettings::DEFAULTS` and checks English/Vietnamese parity plus every relative documentation link (`bin/check-settings-docs.py`, `bin/check-docs-parity.py`). `check:repo` verifies the repository invariants and their self-test (`bin/check-repo-invariants.sh`); `check:skills` validates the public skill pack (`bin/check-skills.py`).
 
 Add integration coverage when a change touches REST, the MCP route, ability execution, audit, persistence or uninstall, and add negative tests for every security check you touch (`CONTRIBUTING.md`). Behavior changes follow red-green-refactor: write the failing test first.
 

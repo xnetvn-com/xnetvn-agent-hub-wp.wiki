@@ -30,8 +30,8 @@ A `v*` tag starts three independent workflows (`.github/CI_GUIDE.md`, `release.y
 | Workflow | What it does | Failure mode |
 |---|---|---|
 | `changelog.yml` | Validates the tag against header, constant, stable tag and changelog; extracts release notes | Fails the run; no notes artifact |
-| `compliance-check.yml` | License text, version consistency, changelog format, security policy, translation template | Fails the run |
-| `release.yml` | Generates CycloneDX and SPDX SBOMs, validates the Composer manifest, audits dependencies, runs `composer check` and `composer build`, then creates a **draft** release with the ZIP and SBOM assets | Skips the draft if either SBOM generator fails or any of the four SBOM files is missing or empty |
+| `compliance-check.yml` | The repository invariants in `bin/check-repo-invariants.sh` (license text, changelog format, security policy, translation template, secret-scanning configuration) plus version consistency | Fails the run |
+| `release.yml` | Checks the tag against `vMAJOR.MINOR.PATCH` and the plugin version before installing dependencies, generates CycloneDX and SPDX SBOMs, validates the Composer manifest, audits dependencies, runs `composer check` and `composer build`, then creates a **draft** release with the ZIP and SBOM assets | Fails before the draft on a wrong-format or mismatched tag; skips the draft if either SBOM generator fails or any of the four SBOM files is missing or empty |
 
 The draft job is the only job in that workflow with `contents: write`, runs on a GitHub-hosted runner from a clean checkout, and never reads a cache written by another job (`release.yml`). Publishing the draft is a manual owner action; the draft workflow does not wait for the changelog workflow, so inspect both runs before publishing (`.github/CI_GUIDE.md`).
 

@@ -18,7 +18,7 @@ Coverage targets are enforced by `.github/scripts/CoverageGate.php` (ADR-0019): 
 
 | Command | Runs in | What it proves | What it does not prove |
 |---|---|---|---|
-| `composer check` | Local | PHPCS/WPCS, PHP 7.2 bootstrap syntax, PHPStan level 8, version consistency, unit suite and documentation drift all pass on this revision | Runtime behavior, integration, hosted CI, production |
+| `composer check` | Local | PHPCS/WPCS, PHP 7.2 bootstrap syntax, PHPStan level 8, version consistency, repository invariants, the unit suite, documentation drift and the skill-pack validator all pass on this revision | Runtime behavior, integration, hosted CI, production |
 | `composer test:unit` | Local | Pure domain, crypto and policy logic passes with no WordPress runtime | Database, REST, MCP transport, permissions in a real site |
 | `composer test:integration` | Shared lab toolbox (CI: `wp-env`) | Real WordPress boot, tables, migrations, rotation transactions and multisite harness | HTTPS MCP calls, browser UI, real clients, production |
 | `composer test:network` | Shared lab toolbox | The multisite network path against real network tables | Single-site behavior, HTTP guards, UI |
@@ -30,7 +30,7 @@ Coverage targets are enforced by `.github/scripts/CoverageGate.php` (ADR-0019): 
 
 ## Local commands in detail
 
-`composer check` expands to `lint`, `lint:bootstrap`, `analyse`, `check:version`, `test:unit`, `check:docs` (`composer.json`). It is the gate a contributor runs before review and the same aggregate CI runs in its `quality` job.
+`composer check` expands to `lint`, `lint:bootstrap`, `analyse`, `check:version`, `check:repo`, `test:unit`, `check:docs`, `check:skills` (`composer.json`). It is the gate a contributor runs before review and the same aggregate CI runs in its `quality` job. `check:repo` runs the repository invariants in `bin/check-repo-invariants.sh`, including its self-test; `check:skills` validates the public skill pack with `bin/check-skills.py`.
 
 ```bash
 composer check
